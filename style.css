@@ -1,0 +1,193 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle, #174c36, #031b14);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 35px 15px;
+}
+
+h1 {
+    font-size: 55px;
+    color: #ffd700;
+    text-shadow: 0 0 15px gold, 0 0 30px red;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    margin: 15px 0 25px;
+    font-size: 18px;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px red; }
+}
+
+.tree {
+    position: relative;
+    width: 350px;
+    height: 380px;
+    margin: auto;
+}
+
+.star {
+    color: gold;
+    font-size: 65px;
+    position: relative;
+    z-index: 5;
+    animation: twinkle 1s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+.tree-layer {
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #087a36;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 10px #00ff66);
+}
+
+.one {
+    top: 65px;
+    border-left-width: 65px;
+    border-right-width: 65px;
+    border-bottom-width: 110px;
+}
+
+.two {
+    top: 115px;
+    border-left-width: 110px;
+    border-right-width: 110px;
+    border-bottom-width: 140px;
+}
+
+.three {
+    top: 180px;
+    border-left-width: 155px;
+    border-right-width: 155px;
+    border-bottom-width: 160px;
+}
+
+.trunk {
+    position: absolute;
+    background: #8b4513;
+    width: 55px;
+    height: 65px;
+    top: 330px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lights {
+    position: absolute;
+    top: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 200px;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+}
+
+.lights span {
+    font-size: 18px;
+    animation: blink 0.8s infinite alternate;
+}
+
+.lights span:nth-child(even) {
+    animation-delay: 0.5s;
+}
+
+@keyframes blink {
+    from { opacity: 0.3; }
+    to {
+        opacity: 1;
+        filter: drop-shadow(0 0 10px white);
+    }
+}
+
+.gifts {
+    font-size: 45px;
+    margin-top: 5px;
+}
+
+h2 {
+    color: #ffd700;
+    margin: 20px;
+}
+
+button {
+    background: linear-gradient(45deg, #ff0000, #c90000);
+    border: 2px solid gold;
+    padding: 15px 25px;
+    color: white;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: gold;
+    color: #064d28;
+}
+
+#message {
+    color: gold;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* Falling snow */
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background-image:
+        radial-gradient(white 2px, transparent 3px),
+        radial-gradient(white 1px, transparent 2px);
+    background-size: 100px 100px, 60px 60px;
+    animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 100px 500px, 50px 400px; }
+}
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    .tree {
+        transform: scale(0.85);
+        transform-origin: top center;
+        margin-bottom: -50px;
+    }
+}
